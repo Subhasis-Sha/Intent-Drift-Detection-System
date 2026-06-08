@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intent Drift Detection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Drift.png') }}">
+</head>
+<body>
+
+    <!-- Dynamic Video Background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="/static/backg.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Dark Vignette Overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- Dynamic Ambient Glow Objects -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="app-wrapper dashboard-wrapper">
+        <!-- Global Nav Header -->
+        <header class="dashboard-header glass-card">
+            <div class="logo-group">
+                <img src="/static/Drift.png" alt="Logo" class="dashboard-logo">
+                <div>
+                    <h2>FocusDrift AI</h2>
+                    <p class="status-indicator-static">By Subhasis Sha</p>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="/" class="nav-link active">Home</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/analytics" class="nav-link">Analytics</a>
+                <a href="/about" class="nav-link">About</a>
+            </nav>
+            
+            <!-- Empty action placeholder to balance layout grid alignment -->
+            <div class="controls-placeholder"></div>
+        </header>
+
+        <div class="landing-main-container">
+            <main class="glass-card container fade-in">
+            <div class="logo-area">
+                <img src="/static/Drift.png" alt="Logo" class="app-logo">
+            </div>
+            
+            <header class="header-section">
+                <h1>Intent Drift <span class="gradient-text">Detector</span></h1>
+                <p class="subtitle">Stay focused on your intent. Let AI monitor your distractions and keep you on track.</p>
+            </header>
+
+            <form action="/set_goal" method="post" class="focus-form">
+                <div class="form-group">
+                    <label for="goal-select">What is your focus goal today?</label>
+                    <div class="select-wrapper">
+                        <select name="goal" id="goal-select" required>
+                            <option value="" disabled selected>Select an activity goal...</option>
+                            {% for g in goals %}
+                                <option value="{{ g.name }}">
+                                    {{ g.icon }} {{ g.name | capitalize }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration-select">Set session target duration</label>
+                    <div class="select-wrapper">
+                        <select name="duration" id="duration-select">
+                            <option value="60">1 Minute (For testing)</option>
+                            <option value="300">5 Minutes</option>
+                            <option value="1800">30 Minutes</option>
+                            <option value="3600" selected>1 Hour</option>
+                            <option value="7200">2 Hours</option>
+                            <option value="14400">4 Hours</option>
+                            <option value="28800">8 Hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow">
+                    <span>Start Focus Session</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="btn-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+            
+            <footer class="landing-footer">
+                <p>Designed & Developed with ❤️ by <strong>Subhasis Sha</strong>. Powered by Twilio SMS alerts.</p>
+            </footer>
+        </main>
+        </div>
+    </div>
+
+</body>
+</html>

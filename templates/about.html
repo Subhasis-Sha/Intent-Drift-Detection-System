@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Intent Drift Detection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='Drift.png') }}">
+</head>
+<body class="dashboard-body">
+
+    <!-- Dynamic Video Background -->
+    <video autoplay muted loop id="bg-video">
+        <source src="/static/backg.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+
+    <!-- Dynamic Ambient Glow Objects -->
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <div class="app-wrapper dashboard-wrapper">
+        <!-- Global Nav Header -->
+        <header class="dashboard-header glass-card">
+            <div class="logo-group">
+                <img src="/static/Drift.png" alt="Logo" class="dashboard-logo">
+                <div>
+                    <h2>FocusDrift AI</h2>
+                    <p class="status-indicator-static">By Subhasis Sha</p>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/dashboard" class="nav-link">Dashboard</a>
+                <a href="/analytics" class="nav-link">Analytics</a>
+                <a href="/about" class="nav-link active">About</a>
+            </nav>
+            
+            <!-- Empty action placeholder to balance layout grid alignment -->
+            <div class="controls-placeholder"></div>
+        </header>
+
+        <div class="about-grid">
+            <!-- About Card -->
+            <main class="glass-card about-card fade-in">
+                <header class="panel-header">
+                    <h3>About the Project</h3>
+                    <span class="badge">v1.1.0</span>
+                </header>
+                
+                <div class="about-content">
+                    <p><strong>Intent Drift Detector</strong> is a state-of-the-art context-aware productivity monitor designed to counter short-term cognitive distractions. The application monitors active window titles, matches them against user-selected study goals, and classifies activities into target categories in real-time.</p>
+                    
+                    <h4>🔑 Key Technologies</h4>
+                    <ul>
+                        <li><strong>Windows API Integration:</strong> Utilizes <code>pywin32</code> for low-latency active foreground process extraction.</li>
+                        <li><strong>Notification Pipeline:</strong> Connected to Twilio API to dispatch immediate SMS alerts on distractions.</li>
+                        <li><strong>Responsive Web Framework:</strong> Built on Flask with dynamic JS updates (Chart.js charts and timelines).</li>
+                    </ul>
+                </div>
+            </main>
+
+            <!-- Profile Card -->
+            <section class="glass-card developer-card fade-in">
+                <div class="profile-glow"></div>
+                <div class="avatar-container">
+                    <div class="avatar-placeholder">SS</div>
+                </div>
+                
+                <h2 class="dev-name">Subhasis Sha</h2>
+                <p class="dev-title">Lead Engineer & Architect</p>
+                
+                <div class="dev-bio">
+                    <p>Subhasis is a software engineer passionate about machine learning, automation, and productivity systems. He designed FocusDrift AI to bridge the gap between simple blockers and intelligent monitoring tools.</p>
+                </div>
+                
+                <div class="social-links">
+                    <div class="badge-creator">Created by Subhasis Sha</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
